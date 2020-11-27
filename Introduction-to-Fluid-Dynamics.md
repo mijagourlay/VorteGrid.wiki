@@ -249,7 +249,9 @@ gas law) and thermal diffusion (for example, Fourier heat conduction).
 
 ## Curl
 
-## The curl of a vector field indicates the amount of circulation about each point. Figure Y(b) shows a vector field that has curl. The curl of a velocity field is called the vorticity. Note that the curl is itself a vector; to find its direction, we use the “right-hand rule”: Curl the fingers of your right hand along the direction of the vectors and your thumb will point along the direction of the curl. In Fig. Y(b), the curl points out of the page
+> The curl of a vector field indicates the amount of circulation about each point. Figure Y(b) shows a vector field that has curl. The curl of a velocity > field is called the vorticity. Note that the curl is itself a vector; to find its direction, we use the “right-hand rule”:
+> Curl the fingers of your right hand along the direction of the vectors and your thumb will point along the direction of the curl.
+> In Fig. Y(b), the curl points out of the page
 
 ## Helmholtz Decomposition
 
@@ -272,7 +274,7 @@ the force term, $\\frac{\\overrightarrow{F}}{m}$, you get:
 
 $$\\frac{d\\overrightarrow{v}}{\\text{dt}} = \\frac{{\\overrightarrow{F}}\_{n}}{m} + \\frac{\\mu}{m}{\\overrightarrow{F}}\_{n} + \\frac{{\\overrightarrow{F}}\_{\\text{ext}}}{m}$$
 
-Figure 6. Force diagrams for a block; (a) without contact, (b) resting
+> Figure 6. Force diagrams for a block; (a) without contact, (b) resting
 contact, and (c) sliding contact
 
 Similar to Newton’s laws of motion, the Navier-Stokes equation expresses
@@ -311,7 +313,7 @@ questions about how fluid properties at fixed locations in that field
 change over time. So, this term simply expresses the change in velocity
 over time (that is, the acceleration) of a point in a fluid field.
 
-Figure 7. Eulerian acceleration: velocity at a fixed location changes
+> Figure 7. Eulerian acceleration: velocity at a fixed location changes
 over time.
 
 The term
@@ -330,7 +332,7 @@ different directions and speeds. By standing—without walking—on this
 crazy network of slidewalks, *you* would change speed and direction.
 *You* would accelerate simply as a result of following the flow field.
 
-Figure 8. Advective acceleration: Velocity at each point remains
+> Figure 8. Advective acceleration: Velocity at each point remains
 constant, but a tracer following the field causes the tracer to
 accelerate.
 
