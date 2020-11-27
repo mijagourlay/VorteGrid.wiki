@@ -402,7 +402,7 @@ By solving this equation, you can obtain a complete description of fluid
 motion. Vorticity gives fluid its characteristic swirling motion.
 Figure 9 shows examples of simple vortical flows.
 
-Figure 9. Vortices and their flows: (a) a line vortex (purple dashed
+> Figure 9. Vortices and their flows: (a) a line vortex (purple dashed
 line) and the circular flow around it (black solid line), and (b) a ring
 vortex and the “jet” flow through it
 
@@ -413,7 +413,7 @@ Vortex stretching is an important process in the turbulent cascade of
 energy from larger to smaller scales in the flow and only occurs in 3D
 flows.
 
-Figure 10. Vortex stretching: (a) A vortex tube with a bulge with
+> Figure 10. Vortex stretching: (a) A vortex tube with a bulge with
 velocity flowing outward from the bulge causes the bulge to shrink. (b)
 After the bulge squirted away, the tube shrank: The amount of mass
 rotating there decreased, so to conserve angular momentum, vorticity
@@ -429,7 +429,7 @@ regions of overturning, where fluids with density out of equilibrium
 tend toward bringing the fluid into equilibrium (that is, putting heavy
 fluid below light fluid).
 
-Figure 11. Keeping fluid right-side up. Where the pressure gradient and
+> Figure 11. Keeping fluid right-side up. Where the pressure gradient and
 the density gradient are not parallel, vorticity forms to bring fluid
 layers into equilibrium. Fluid will try to rotate to push down the
 bulge.
