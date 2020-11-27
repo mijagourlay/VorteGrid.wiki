@@ -111,11 +111,11 @@ often switch between them and combine them.
 
 ## Field-based Systems
 
-1.  To each point in a region containing fluid, you can ascribe a set of
-    properties: *velocity, density, temperature,* and *pressure.* The
-    positions of the points never move. This treatment of fluids as a
-    field is called an *Eulerian view.* Figure 4(a) shows a simple case:
-    a box of gas.
+To each point in a region containing fluid, you can ascribe a set of
+properties: *velocity, density, temperature,* and *pressure.* The
+positions of the points never move. This treatment of fluids as a
+field is called an *Eulerian view.* Figure 4(a) shows a simple case:
+a box of gas.
 
 > Figure 4. Field-based and particle-based views of a fluid. (a) Grid
 based: Each point has fluid properties like velocity (arrows), density
