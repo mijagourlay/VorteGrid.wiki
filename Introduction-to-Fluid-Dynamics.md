@@ -1,5 +1,4 @@
-# Fluid Simulation for Video Games (part 1)
-
+# Fluid Simulation for Video Games (part 1) <sup>[PDF](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/FluidsForGames_Pt01-IntroToFluidDynamics.pdf)</sup>
 By Dr. Michael J. Gourlay
 
 # Introduction to Fluid Dynamics
@@ -528,3 +527,5 @@ Batchelor (2000): An Introduction to Fluid Dynamics. Cambridge
 University Press.
 
 Cohen & Kundu (2007): Fluid Mechanics. Elsevier Science.
+
+[Gourlay (2005): Fluid Simulation for Video Games, part 1: Introduction to Fluid Dynamics](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/FluidsForGames_Pt01-IntroToFluidDynamics.pdf)
