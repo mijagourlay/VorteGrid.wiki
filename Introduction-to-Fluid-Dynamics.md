@@ -183,8 +183,8 @@ As with other physical phenomena like rigid bodies, systems of equations
 describe how a fluid evolves, or changes, over time. We call these
 equations *governing equations.* For a rigid body, the governing
 equations include Newton’s second law of motion, expressed as
-*F⃗***=***m**a⃗*, where *F⃗* is the force acting on the body, *m* is its
-mass, and *a⃗* is its acceleration—that is, how its velocity changes
+***F***=*m* ***a***, where ***F*** is the force acting on the body, *m* is its
+mass, and ***a*** is its acceleration—that is, how its velocity changes
 direction and speed over time. Fluids are more complicated and have more
 than one set of governing equations. In addition, each set of equations
 has multiple forms, which can vary depending on what kind of fluid you
@@ -271,18 +271,18 @@ gas law) and thermal diffusion (for example, Fourier heat conduction).
 
 ## Momentum
 
-Consider Newton’s second law, *F⃗***=***m**a⃗*, for a block. Remembering
+Consider Newton’s second law, ***F***=*m* ***a***, for a block. Remembering
 that *acceleration* is the rate of change of velocity—that is,
-$\\overrightarrow{a} = \\frac{d\\overrightarrow{v}}{\\text{dt}}$, —and
+***a**=d***v***/d*t*, —and
 dividing each side by mass, you can write
-$\\frac{d\\overrightarrow{v}}{\\text{dt}} = \\frac{\\overrightarrow{F}}{m}$.
+d***v***/d*t*=***F***/*m*.
 Now, imagine that block in contact with another block, as shown in
 Figure 6(b), and that the two blocks move relative to each other, as
 shown in Figure 6(c). Each block now has multiple forces acting on it: a
 normal force, a friction force, and a body force (gravity). Expanding
-the force term, $\\frac{\\overrightarrow{F}}{m}$, you get:
+the force term, ***F***/*m*, you get:
 
-$$\\frac{d\\overrightarrow{v}}{\\text{dt}} = \\frac{{\\overrightarrow{F}}\_{n}}{m} + \\frac{\\mu}{m}{\\overrightarrow{F}}\_{n} + \\frac{{\\overrightarrow{F}}\_{\\text{ext}}}{m}$$
+![Navier-stokes equation abstract](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-formula-05.jpg)
 
 ![Force diagrams for a block; (a) without contact, (b) resting contact, and (c) sliding contact](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-figure06.jpg)
 > Figure 6. Force diagrams for a block; (a) without contact, (b) resting contact, and (c) sliding contact
@@ -290,24 +290,24 @@ $$\\frac{d\\overrightarrow{v}}{\\text{dt}} = \\frac{{\\overrightarrow{F}}\_{n}}{
 Similar to Newton’s laws of motion, the Navier-Stokes equation expresses
 how velocity changes as a result of forces:
 
-$$\\frac{\\partial\\overrightarrow{v}}{\\partial t} + \\left( \\overrightarrow{v} \\bullet \\overrightarrow{\\nabla} \\right)\\overrightarrow{v} = \\frac{- \\overrightarrow{\\nabla}p}{\\rho} + \\frac{\\mu}{\\rho}\\nabla^{2}\\overrightarrow{v} + \\frac{{\\overrightarrow{f}}\_{\\text{ext}}}{\\rho}$$
+![Navier-Stokes equation](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-formula-06.jpg)
 
-Here, *v⃗* is the velocity at a point in time and space, *t* is time,
-*p* is pressure at a point, *ρ* is the density of the fluid at a point,
-*µ* is viscosity, and *f⃗*<sub>ext</sub> are external forces, such as
+Here, **v** is the velocity at a point in time and space, *t* is time,
+**p** is pressure at a point, *ρ* is the density of the fluid at a point,
+*µ* is viscosity, and ***f***<sub>ext</sub> are external forces, such as
 gravity, acting on the fluid.
 
 Note the similarities and differences to the equation for the block.
 Both express how velocity changes over time. Both include forces
 resulting from contact as well as external forces. But the fluid
 equation has an extra term on the left,
-$\\left( \\overrightarrow{v} \\bullet \\overrightarrow{\\nabla} \\right)\\overrightarrow{v}$,
+(***v***·**∇**)***v***
 that takes some effort to understand.
 
 The terms on the left express acceleration and have a special meaning.
-You can rewrite them as a new operator, $\\frac{D}{\\text{Dt}}$:
+You can rewrite them as a new operator, D/D*t*:
 
-$$\\frac{\\partial\\overrightarrow{v}}{\\partial t} + \\left( \\overrightarrow{v} \\bullet \\overrightarrow{\\nabla} \\right)\\overrightarrow{v} \\equiv \\frac{D\\overrightarrow{v}}{\\text{Dt}}$$
+![∂***v***/∂*t*+(***v***·**∇**)***v***≡D***v***/D*t*](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-formula-11.jpg)
 
 This formula is called by many names, including the *substantive
 derivative, advective derivative, Lagrangian derivative,* and *particle
@@ -315,7 +315,7 @@ derivative.* These names give a clue to its unusual meaning, and this
 is, in some sense, the heart of fluid motion. So, let’s break it down,
 because to understand fluid motion, you must understand this derivative.
 
-The term $\\frac{\\partial\\overrightarrow{v}}{\\partial t}$ expresses
+The term ∂***v***/∂*t* expresses
 how fluid velocity at a fixed location changes over time. Note the
 qualifier “at a fixed location,” which brings us back to the Eulerian
 view, shown in Figure 7, where you represent a fluid as a field and ask
@@ -327,13 +327,13 @@ over time (that is, the acceleration) of a point in a fluid field.
 > Figure 7. Eulerian acceleration: velocity at a fixed location changes over time.
 
 The term
-$\\left( \\overrightarrow{v} \\bullet \\overrightarrow{\\nabla} \\right)\\overrightarrow{v}$
+(***v***·**∇**)***v***
 is tricky: It is called the *advective term* (see Figure 8) and
 expresses how velocity of a fluid parcel changes as that fluid parcel
 moves around—basically, velocity changes as a result of moving around in
 a velocity field. Again imagine that a fluid is a field in which every
 point in the field has a velocity. This would be like walking around in
-an airport that has slidewalks (moving sidewalks) *everywhere.* And
+an airport that has slidewalks (moving sidewalks) *everywhere*. And
 these are unusual slidewalks that move in *different directions* and
 *different speeds* at different places, but the direction and speed
 remain the same at each location. Imagine wandering around in this crazy
@@ -346,7 +346,7 @@ crazy network of slidewalks, *you* would change speed and direction.
 > Figure 8. Advective acceleration: Velocity at each point remains constant, but a tracer following the field causes the tracer to accelerate.
 
 Notice that the advective term,
-$\\left( \\overrightarrow{v} \\bullet \\overrightarrow{\\nabla} \\right)\\overrightarrow{v}$,
+(***v***·**∇**)***v***,
 has velocity in it twice: That repetition makes the motion *nonlinear.*
 When people refer to the *nonlinear* motion of fluids, they refer to
 this term—*advective acceleration.* This term is the main reason why
@@ -359,7 +359,7 @@ itself changing in time. When you ask about these together, you adopt
 the Lagrangian view—that is, you think of the fluid as a collection of
 particles. So, the difference between Eulerian and Lagrangian views
 effectively boils down to where you put the advective term,
-$\\left( \\overrightarrow{v} \\bullet \\overrightarrow{\\nabla} \\right)\\overrightarrow{v}$:
+(***v***·**∇**)***v***:
 on the right side or on the left side of the momentum equation.
 
 ## Mass
@@ -369,11 +369,11 @@ expand. You express this compression or expansion mathematically simply
 by stating that an influx of fluid changes the amount of fluid at that
 location:
 
-$$\\frac{\\partial\\rho}{\\partial t} = - \\overrightarrow{\\nabla} \\bullet (\\rho\\overrightarrow{v})$$
+![partial rho/partial t = - grad dot ( rho ***v***)](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-formula-16.jpg)
 
 For visual effects, you can usually neglect compressibility, so simplify
 this equation to
-$\\overrightarrow{\\nabla} \\bullet \\overrightarrow{v} = 0$. In that
+**∇**·***v***=0. In that
 case, the pressure becomes coupled to velocity and we can drop the
 pressure *term* from the momentum equation (but as we will see in the
 second article, pressure reappears in another form). Any vector field
@@ -397,15 +397,11 @@ they seem to have a persistent life of their own. The “vorticity”
 equation describes how these structures evolve.
 
 *Vorticity,*
-$\\overrightarrow{\\omega} = \\overrightarrow{\\nabla} \\times \\overrightarrow{v}$
+***ω***≡**∇**⨯***v***
 (the curl of velocity) describes how fluid rotates. By taking the curl
 of the momentum equation, you derive the vorticity equation:
 
-$$\\begin{matrix}
-\\frac{D\\overrightarrow{\\omega}}{\\text{Dt}} & = & \\left( \\overrightarrow{\\omega} \\bullet \\overrightarrow{\\nabla} \\right)\\overrightarrow{v} & + & \\nu\\nabla^{2}\\overrightarrow{\\omega} & + & \\frac{\\overrightarrow{\\nabla}\\rho \\times \\overrightarrow{\\nabla}p}{\\rho^{2}} & + & \\overrightarrow{\\tau} \\\\
-\\text{Change\\ in\\ } & & \\text{Stretching\\ } & & \\text{Viscous\\ } & & \\text{Buoyancy} & & \\text{External} \\\\
-\\text{Vorticity} & & \\&\\ tilting & & \\text{diffusion} & & & & \\text{torque} \\\\
-\\end{matrix}\\ $$
+![vorticity equation terms](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-formula-19.jpg)
 
 By solving this equation, you can obtain a complete description of fluid
 motion. Vorticity gives fluid its characteristic swirling motion.
@@ -415,12 +411,11 @@ Figure 9 shows examples of simple vortical flows.
 > Figure 9. Vortices and their flows: (a) a line vortex (purple dashed line) and the circular flow around it (black solid line), and (b) a ring vortex and the “jet” flow through it
 
 The stress term,
-$\\left( \\overrightarrow{\\omega} \\bullet \\overrightarrow{\\nabla} \\right)\\overrightarrow{v}$,
+(***ω***·**∇**)***v***
 describes the stretching and tilting of vortices, as shown in Figure 10.
 Vortex stretching is an important process in the turbulent cascade of
 energy from larger to smaller scales in the flow and only occurs in 3D
 flows.
-
 
 ![Vortex stretching](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-figure10.jpg)
 > Figure 10. Vortex stretching: (a) A vortex tube with a bulge with
@@ -430,7 +425,7 @@ rotating there decreased, so to conserve angular momentum, vorticity
 increased. In other words, the tube rotates faster where it initially
 rotated more slowly.
 
-The viscous term, ν∇<sup>2</sup>*ω⃗*, describes the *diffusion* of
+The viscous term, *ν*∇<sup>2</sup>***ω***, describes the *diffusion* of
 vorticity—that is, how vorticity spreads as a result of friction.
 
 The final term expresses buoyancy, which (as shown in Figure 11) creates
