@@ -71,6 +71,7 @@ identically to rigid bodies that are continuously involved in a form of
 collision where the points of contact have a limited variety of ways in
 which they can move (called constraints).
 
+![Figure 1. Simple physical phenomena: (a) particles, (b) rigid bodies, and (c) articulated bodies](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-figure01.jpg)
 > Figure 1. Simple physical phenomena: (a) particles, (b) rigid bodies, and (c) articulated bodies
 
 *Deformable bodies* can change shape but retain their connectedness and
@@ -87,8 +88,7 @@ dimensionality:
 -   **3D.** Soft bodies, like the jiggly bits of a character model, as
     shown in Figure 2(c)
 
-![](media/image1.jpeg)
-
+![Figure 2. Deformable bodies: (a) thread, (b) cloth and (c) soft bodies.](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-figure02.jpg)
 > Figure 2. Deformable bodies: (a) thread, (b) cloth and (c) soft bodies.
 
 *Fluids* have lots of freedom of motion. The motion is nonlinear (more
@@ -99,8 +99,7 @@ with everything around them, including the fluid itself. So a collision
 with one part of the fluid effectively means that the whole body of
 fluid must respond.
 
-![](media/image4.jpeg)
-
+![Figure 3. Fluids: (a) liquid and (b) smoke.](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-figure03.jpg)
 > Figure 3. Fluids: (a) liquid and (b) smoke.
 
 # Representations and Coordinate Systems
@@ -117,6 +116,12 @@ positions of the points never move. This treatment of fluids as a
 field is called an *Eulerian view.* Figure 4(a) shows a simple case:
 a box of gas.
 
+![Figure 4. Field-based and particle-based views of a fluid. (a) Grid
+based: Each point has fluid properties like velocity (arrows), density
+(box fill), pressure (arrow color), and temperature (box outline), and
+the grid points never move. (b) Particle based: Each particle has fluid
+properties *in addition to position*, and each particle can move.
+](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-figure04.jpg)
 > Figure 4. Field-based and particle-based views of a fluid. (a) Grid
 based: Each point has fluid properties like velocity (arrows), density
 (box fill), pressure (arrow color), and temperature (box outline), and
@@ -163,6 +168,7 @@ fluid parcel. Temperature itself does not directly affect how the fluid
 moves, but it can affect pressure and density, which in turn affect
 motion.
 
+![Figure 5. Components of stress: (a) normal (pressure) and (b) shear](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-figure05.jpg)
 > Figure 5. Components of stress: (a) normal (pressure) and (b) shear
 
 Fluids can have other, more sophisticated properties, such as more
@@ -194,8 +200,8 @@ remember that if you want to model more sophisticated fluid flows, you
 should explore concepts like the equation of state (for example, ideal
 gas law) and thermal diffusion (for example, Fourier heat conduction).
 
-# Review of Partial Differentials
-
+> # Review of Partial Differentials
+>
 > This section presents a very brief review of differential calculus.
 >
 > First, some terminology: A **scalar** value has a single component,
@@ -216,9 +222,9 @@ gas law) and thermal diffusion (for example, Fourier heat conduction).
 > line tangent to a curve. You can extend that notion of a derivative to
 > scalar and vector functions of higher dimension. The resulting
 > operators include the gradient, divergence and curl, detailed below.
-
-## Gradient
-
+>
+> ## Gradient
+>
 > Recall that the **derivative** of a 1D scalar function (i.e. a
 > function of a single variable, which has a single value) is the slope
 > of the line tangent to the function at a given point, as shown in Fig.
@@ -227,13 +233,15 @@ gas law) and thermal diffusion (for example, Fourier heat conduction).
 > variable – combined to create a vector which points along the slope of
 > that function, as Fig. X(b) depicts.
 >
+> ![Derivatives of scalar functions.](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-figure0a.jpg)
+>
 > **Figure X: Derivatives of scalar functions.** (a) Ordinary derivative
 > of a 1D scalar function is the slope of the line tangent to the curve.
 > (b) Gradient of a 2D scalar function (e.g. terrain height) points up
 > the slope of the “terrain”.
-
-## Divergence
-
+>
+> ## Divergence
+>
 > The **divergence** of a vector function indicates how much of the
 > field flows outward from a given point. Figure Y(a) shows a function
 > that has divergence. Note that the divergence of a vector field is
@@ -243,18 +251,20 @@ gas law) and thermal diffusion (for example, Fourier heat conduction).
 > remains constant but the amount of gas inside the tank diminishes as
 > gas flows outward.
 >
+> ![Derivatives of vector functions.](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-figure0b.jpg)
+>
 > **Figure Y: Derivatives of vector functions.** (a) An irrotational
 > vector field has only divergence (no curl). (b) A solenoidal vector
 > field has only curl (no divergence).
-
-## Curl
-
+>
+> ## Curl
+>
 > The curl of a vector field indicates the amount of circulation about each point. Figure Y(b) shows a vector field that has curl. The curl of a velocity > field is called the vorticity. Note that the curl is itself a vector; to find its direction, we use the “right-hand rule”:
 > Curl the fingers of your right hand along the direction of the vectors and your thumb will point along the direction of the curl.
 > In Fig. Y(b), the curl points out of the page
-
-## Helmholtz Decomposition
-
+>
+> ## Helmholtz Decomposition
+>
 > The fundamental theorem of vector calculus states that you can
 > represent a vector field as the sum of an **irrotational** part (which
 > has no curl) and a **solenoidal** part (which has no divergence).
@@ -274,8 +284,8 @@ the force term, $\\frac{\\overrightarrow{F}}{m}$, you get:
 
 $$\\frac{d\\overrightarrow{v}}{\\text{dt}} = \\frac{{\\overrightarrow{F}}\_{n}}{m} + \\frac{\\mu}{m}{\\overrightarrow{F}}\_{n} + \\frac{{\\overrightarrow{F}}\_{\\text{ext}}}{m}$$
 
-> Figure 6. Force diagrams for a block; (a) without contact, (b) resting
-contact, and (c) sliding contact
+![Force diagrams for a block; (a) without contact, (b) resting contact, and (c) sliding contact](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-figure06.jpg)
+> Figure 6. Force diagrams for a block; (a) without contact, (b) resting contact, and (c) sliding contact
 
 Similar to Newton’s laws of motion, the Navier-Stokes equation expresses
 how velocity changes as a result of forces:
@@ -313,8 +323,8 @@ questions about how fluid properties at fixed locations in that field
 change over time. So, this term simply expresses the change in velocity
 over time (that is, the acceleration) of a point in a fluid field.
 
-> Figure 7. Eulerian acceleration: velocity at a fixed location changes
-over time.
+![Eulerian acceleration: velocity at a fixed location changes over time.](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-figure07.jpg)
+> Figure 7. Eulerian acceleration: velocity at a fixed location changes over time.
 
 The term
 $\\left( \\overrightarrow{v} \\bullet \\overrightarrow{\\nabla} \\right)\\overrightarrow{v}$
@@ -332,9 +342,8 @@ different directions and speeds. By standing—without walking—on this
 crazy network of slidewalks, *you* would change speed and direction.
 *You* would accelerate simply as a result of following the flow field.
 
-> Figure 8. Advective acceleration: Velocity at each point remains
-constant, but a tracer following the field causes the tracer to
-accelerate.
+![Advective acceleration: Velocity at each point remains constant, but a tracer following the field causes the tracer to accelerate.](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-figure08.jpg)
+> Figure 8. Advective acceleration: Velocity at each point remains constant, but a tracer following the field causes the tracer to accelerate.
 
 Notice that the advective term,
 $\\left( \\overrightarrow{v} \\bullet \\overrightarrow{\\nabla} \\right)\\overrightarrow{v}$,
@@ -402,9 +411,8 @@ By solving this equation, you can obtain a complete description of fluid
 motion. Vorticity gives fluid its characteristic swirling motion.
 Figure 9 shows examples of simple vortical flows.
 
-> Figure 9. Vortices and their flows: (a) a line vortex (purple dashed
-line) and the circular flow around it (black solid line), and (b) a ring
-vortex and the “jet” flow through it
+![Vortices and their flows: (a) a line vortex (purple dashed line) and the circular flow around it (black solid line), and (b) a ring vortex and the “jet” flow through it](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-figure09.jpg)
+> Figure 9. Vortices and their flows: (a) a line vortex (purple dashed line) and the circular flow around it (black solid line), and (b) a ring vortex and the “jet” flow through it
 
 The stress term,
 $\\left( \\overrightarrow{\\omega} \\bullet \\overrightarrow{\\nabla} \\right)\\overrightarrow{v}$,
@@ -413,6 +421,8 @@ Vortex stretching is an important process in the turbulent cascade of
 energy from larger to smaller scales in the flow and only occurs in 3D
 flows.
 
+
+![Vortex stretching](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-figure10.jpg)
 > Figure 10. Vortex stretching: (a) A vortex tube with a bulge with
 velocity flowing outward from the bulge causes the bulge to shrink. (b)
 After the bulge squirted away, the tube shrank: The amount of mass
@@ -429,6 +439,7 @@ regions of overturning, where fluids with density out of equilibrium
 tend toward bringing the fluid into equilibrium (that is, putting heavy
 fluid below light fluid).
 
+![Keeping fluid right-side up](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/fluidsForGames01-figure11.png)
 > Figure 11. Keeping fluid right-side up. Where the pressure gradient and
 the density gradient are not parallel, vorticity forms to bring fluid
 layers into equilibrium. Fluid will try to rotate to push down the
