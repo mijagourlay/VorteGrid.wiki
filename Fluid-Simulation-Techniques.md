@@ -388,7 +388,7 @@ Figure 7a). The example PDE above, discretized in both time (using
 forward difference) and in space (using centered difference),
 becomes
 
-*u*(*x*<sub>*i*</sub>,*t*<sub>*j*+1</sub>) = -*u*(*x*<sub>*i*</sub>,*t*<sub>*j*</sub>) ( *u*(*x*<sub>*i*+1</sub>,*t*<sub>*j*</sub>) - *u*(*x*<sub>*i*-1</sub>,*t*<sub>*j*</sub>) *Δ* *t*
+*u*(*x*<sub>*i*</sub>,*t*<sub>*j*+1</sub>) = -*u*(*x*<sub>*i*</sub>,*t*<sub>*j*</sub>) ( *u*(*x*<sub>*i*+1</sub>,*t*<sub>*j*</sub>) - *u*(*x*<sub>*i*-1</sub>,*t*<sub>*j*</sub>) ) *Δ* *t*
 / ( *x*<sub>i+1</sub> - *x*<sub>i-1</sub> )
 .
 
