@@ -92,7 +92,7 @@ Also, space-based lookups are slower for adaptive grids than for uniform
 grids, because they entail traversing more complicated spatial
 partitioning data structures.
 
-![(a) A uniform fixed grid; (b) an adaptive grid]()
+![(a) A uniform fixed grid; (b) an adaptive grid](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/FluidsForGames02/fig01.jpg)
 
 > Figure 1: (a) A uniform fixed grid; (b) an adaptive grid
 
@@ -123,7 +123,7 @@ of lines (such as pairs of points). Computational fluid dynamics has a
 loosely analogous technique: store and operate on idealized fluid
 particles.
 
-![Numerical diffusion. The original line is rotated 180 degrees in increments.](media\image1.gif)
+![Numerical diffusion. The original line is rotated 180 degrees in increments.](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/FluidsForGames02/fig02.jpg)
 
 > Figure 2: Numerical diffusion. The original line is rotated 180 degrees in increments.
 
@@ -154,7 +154,7 @@ due to all particles in the vicinity of that location. Usually, several
 particles contribute to the field at each location. So, you would need
 to interpolate between particles, as shown in Figure 3b.
 
-![Smoothed particle discretization]()
+![Smoothed particle discretization](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/FluidsForGames02/fig03.jpg)
 
 > Figure 3: Smoothed particle discretization. (a) Smoothing function. (b) Several smoothed particles representing a field. Lines connect particles that would be used to interpolate the field in that region.
 
@@ -165,9 +165,9 @@ shown in Figure 4. This induced velocity field extends outward to large
 distances. So, each vorton influences the motion of all other vortons in
 the fluid.
 
-![Vortex particles (vortons) and the velocity fields they induce]()
+![Vortex particles (vortons) and the velocity fields they induce](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/FluidsForGames02/fig04.jpg)
 
-Figure 4: Vortex particles (vortons) and the velocity fields they induce. (a) Counter-rotating vortex pairs push each other along a line. (b) Co-rotating vortex pairs orbit each other. (c) Four or more vortices move each other chaotically.
+> Figure 4: Vortex particles (vortons) and the velocity fields they induce. (a) Counter-rotating vortex pairs push each other along a line. (b) Co-rotating vortex pairs orbit each other. (c) Four or more vortices move each other chaotically.
 
 The recipe for evolving a mesh-free fluid simulation has the same
 structure as in grid-based simulations, plus one extra step:
@@ -234,7 +234,7 @@ region that node represents. If not, apply the influence of that cluster
 location lies within the cluster region, then descend that branch
 (following the arrows) and repeat.
 
-![Vorton cluster tree]()
+![Vorton cluster tree](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/FluidsForGames02/fig09.jpg)
 
 > Figure 5: Vorton cluster tree. (a) Each ancestor node represents its
 descendents as a single vorton. (b) Traversal for finding clusters
@@ -293,7 +293,7 @@ thought to its logical conclusion, you can use a much higher-order
 function to create a spline that spans the entire domain (Figure
 6c).
 
-![Interpolation on a grid]()
+![Interpolation on a grid](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/FluidsForGames02/fig10.jpg)
 
 > Figure 6: Interpolation on a grid. (a) Linear. (b) Cubic. (c) Global.
 
@@ -324,7 +324,7 @@ the fluid) but have low accuracy compared to other techniques. FD is
 simple, flexible, and effective and so is a good choice for video
 games, where accuracy is not paramount.
 
-![]()
+![Finite differences](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/FluidsForGames02/fig11.jpg)
 
 > Figure 7: Finite differences. (a) Forward, (b) backward, and (c)
 centered.
@@ -392,7 +392,9 @@ becomes
 / ( *x*<sub>i+1</sub> - *x*<sub>i-1</sub> )
 .
 
-Figure 8: Explicit timestepping. (a) Explicit Euler. (b) Midpoint
+![Explicit timestepping](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/FluidsForGames02/fig21.jpg)
+
+> Figure 8: Explicit timestepping. (a) Explicit Euler. (b) Midpoint
 “leapfrog”.
 
 **Note**: Runge-Kutta methods combine multiple smaller steps to create a
@@ -437,9 +439,9 @@ depicts). The other terms of the fluid dynamics equations are
 computed using an Eulerian view. Backtracking dodges the instability
 even when fluid parcels move farther than a grid cell per time step.
 
-![CFL condition]()
+![CFL condition](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/FluidsForGames02/fig22.jpg)
 
-Figure 9: CFL condition. (a) CFL violated, (b) CFL satisfied with
+> Figure 9: CFL condition. (a) CFL violated, (b) CFL satisfied with
 smaller timesteps, and (c) instability avoided using backtracking.
 
 Implicit methods derive from writing the equations of motion so that
@@ -495,7 +497,7 @@ that the flow must obey certain rules at boundaries. The previous
 article described canonical cases, and Figure 10 catalogs various
 boundary conditions.
 
-![Boundary conditions]()
+![Boundary conditions](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/FluidsForGames02/fig24.jpg)
 
 > Figure 10: Boundary conditions. (a) No-through, (b) no-slip, (c)
 free-slip, and (d) periodic.
@@ -520,7 +522,7 @@ simulation failed to satisfy the no-through and no-slip boundary
 conditions, the simulation can strategically place a vorton to
 counteract the anomalous flow velocity at a given point.
 
-![Assigning a vorton to satisfy no-through and no-slip boundary conditions]()
+![Assigning a vorton to satisfy no-through and no-slip boundary conditions](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/FluidsForGames02/figure-11.jpg)
 
 Figure 11: Assigning a vorton to satisfy no-through and no-slip boundary conditions.
 
