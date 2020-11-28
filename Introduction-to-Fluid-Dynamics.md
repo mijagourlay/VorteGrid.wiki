@@ -272,7 +272,7 @@ gas law) and thermal diffusion (for example, Fourier heat conduction).
 
 Consider Newton’s second law, ***F***=*m* ***a***, for a block. Remembering
 that *acceleration* is the rate of change of velocity—that is,
-***a**=d***v***/d*t*, —and
+***a***=d***v***/d*t*, —and
 dividing each side by mass, you can write
 d***v***/d*t*=***F***/*m*.
 Now, imagine that block in contact with another block, as shown in
