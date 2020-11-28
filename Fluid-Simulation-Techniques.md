@@ -1,4 +1,4 @@
-# Fluid Simulation for Video Games (part 2)
+# Fluid Simulation for Video Games (part 2) <sub><sup>[PDF](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/FluidsForGames_Pt02-Simulation.pdf)</sup></sub>
 By Dr. Michael J. Gourlay
 
 # Fluid Simulation Techniques
