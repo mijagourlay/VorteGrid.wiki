@@ -172,7 +172,7 @@ Uniform grids also allow straightforward computation of spatial
 derivatives using either finite differences or spectral methods. The
 simulation that accompanies this article uses a centered-difference
 scheme, as described in the second article, expressed as
-df/dx ~= [ f ( x<sub>i+1</sub> ) - f ( x<sub>i-1</sub> ) ] / ( x<sub>i+1</sub> - x<sub>i-1</sub> ) .
+df/dx≈[f(x<sub>i+1</sub>)-f(x<sub>i-1</sub>)]/(x<sub>i+1</sub>-x<sub>i-1</sub>) .
 It turns out that for this simulation, you need to compute all partial
 derivatives of all components (*x, y,* and *z*) of velocity
 **_u_** ≡ ⟨_u_, _v_, _w_⟩. In other words, you need each of the following:
@@ -251,7 +251,7 @@ This simulation manifests in the code as the class VortonSim.
 
 Several terms in the vorticity equation require velocity. Recall from
 the first article that you can compute flow velocity ***u*** at position
-***x*** that is a distance ***r*** = ***x*** − ***x***′ from a volume element
+***x*** that is a distance ***r***=***x***−***x***′ from a volume element
 _d_**_x_**′ with vorticity ***ω*** by integrating over all space:
 
 ![Biot-Savart law](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/FluidsForGames03/eqn02.png)
@@ -280,7 +280,7 @@ zero:
 
 ![velocity from vorticity direct sum](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/FluidsForGames03/eqn04.png)
 
-Here, *Δ**V*<sub>*i*</sub> is the volume of the vortex element, which is
+Here, _Δ_*V*<sub>*i*</sub> is the volume of the vortex element, which is
 a tiny blob instead of a zero-sized point, but you still call it a
 vorton. This model resembles that of a so-called *Rankine vortex.* The
 resulting vorticity is said to be *mollified,* and avoiding the
@@ -408,12 +408,11 @@ vorticity equation, such as vortex stretching and tilting.
 
 The stretching and tilting term of the vorticity equation (described
 in the first two articles and expressed as
-( ***ω*** · **∇** ) **_u_** )
+(***ω***·**∇**)**_u_**)
 involves spatial derivatives—specifically, the gradients of
 velocity. You can expand that term to obtain
 
 ![vortex stretching and tilting](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/FluidsForGames03/eqn06.png)
-
 
 In other words, you transform the vorticity of every vorton by the
 Jacobian matrix of velocity. You compute the Jacobian at every point
@@ -427,19 +426,24 @@ accordingly using some time integration scheme such as the explicit
 Euler method. The VortonSim::StretchAndTiltVortons method
 accomplishes this.
 
-    **Note**   The stretching and tilting term can accumulate errors in vorticity in the form of an irrotational component; vorticity can
-    accumulate divergence. Mathematically, it is impossible for the curl of a field to have divergence. Because vorticity is the curl of velocity,
-    vorticity should not have divergence. But numerically, divergence occurs as a result of round-off and truncation errors. This divergence turns
-    out not to have an immediate impact on the velocity, but it does affect the stretching and tilting term, so it would be nice to eliminate it.
-    There are clever ways to do this by modifying the stretching and tilting computation, and a future article will revisit this topic. For now,
-    suffice it to say that because the goal is to make eye candy, as long as the simulation does not explode, you can squeak by with this
-    inaccuracy—at least for one or two articles.
+    **Note**   The stretching and tilting term can accumulate errors in
+    vorticity in the form of an irrotational component; vorticity can
+    accumulate divergence. Mathematically, it is impossible for the curl of
+    a field to have divergence. Because vorticity is the curl of velocity,
+    vorticity should not have divergence. But numerically, divergence occurs
+    as a result of round-off and truncation errors. This divergence turns
+    out not to have an immediate impact on the velocity, but it does affect
+    the stretching and tilting term, so it would be nice to eliminate it.
+    There are clever ways to do this by modifying the stretching and tilting
+    computation, and a future article will revisit this topic. For now,
+    suffice it to say that because the goal is to make eye candy, as long as
+    the simulation does not explode, you can squeak by with this
 
 ## Diffusion: Particle Strength Exchange
 
 Viscous vortex diffusion effectively smears vorticity. Mathematically,
 it has the form *ν*∇<sup>2</sup>**_ω_**, where *ν* is viscosity and
-**∇**<sup>2</sup> = ∂<sup>2</sup>/∂x<sup>2</sup> + ∂<sup>2</sup>/∂y<sup>2</sup> + ∂<sup>2</sup>/∂z<sup>2</sup>
+∇<sup>2</sup>=∂<sup>2</sup>/∂x<sup>2</sup>+∂<sup>2</sup>/∂y<sup>2</sup>+∂<sup>2</sup>/∂z<sup>2</sup>
 is the Laplacian operator, which is a second spatial derivative.
 Computing this with finite differences would be problematic, but
 fortunately there is another way. Effectively, this operator behaves
@@ -468,32 +472,29 @@ neighbors as depicted in Figure 6.
 > Figure 6. Nearest neighbors of a vorton
 
 In a fluid with viscosity parameter *ν*, each vorton *p* then exchanges
-a portion of its vorticity *ω⃗*<sub>*p*</sub>with its *N* neighbors,
+a portion of its vorticity **_ω_**<sub>*p*</sub>with its *N* neighbors,
 indexed by *i,* using the formula
 
-$$\\frac{d{\\overrightarrow{\\omega}}\_{p}}{\\text{dt}} = \\nu\\sum\_{i = 1}^{N}{({\\overrightarrow{\\omega}}\_{i} - {\\overrightarrow{\\omega}}\_{p}})$$
+![vortex particle strength exchange](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/FluidsForGames03/eqn07.png)
 
 The method VortonSim::DiffuseVorticityPSE implements this formula by
 considering pairs of vortons, in which case you can rewrite the formula
 as
 
-> $\\frac{d{\\overrightarrow{\\omega}}\_{1}}{\\text{dt}} = \\nu\\left( {\\overrightarrow{\\omega}}\_{2} - {\\overrightarrow{\\omega}}\_{1} \\right)$
->
-> $\\frac{d{\\overrightarrow{\\omega}}\_{2}}{\\text{dt}} = \\nu\\left( {\\overrightarrow{\\omega}}\_{1} - {\\overrightarrow{\\omega}}\_{2} \\right) = \\  - \\frac{d{\\overrightarrow{\\omega}}\_{1}}{\\text{dt}}$
-> .
+![vortex particle strength exchange](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/FluidsForGames03/eqn08.png)
 
 This form shows that this exchange preserves total circulation (assuming
 that the particles have the same size, which, in this simulation, they
 do).
 
-**Note**   To the extent that you care about physical accuracy, note
-that this formulation oversimplifies the situation. For example, it
-neglects the distance between vortons and also their size, which is
-related to the spacing between them. Among other things, that
-effectively means that the parameter *ν* is not exactly the same as
-kinematic viscosity. Readers curious to know more should read a detailed
-treatment, including a derivation of this approach, in Degond and
-Mas-Gallic (1989).
+    **Note**   To the extent that you care about physical accuracy, note
+    that this formulation oversimplifies the situation. For example, it
+    neglects the distance between vortons and also their size, which is
+    related to the spacing between them. Among other things, that
+    effectively means that the parameter *ν* is not exactly the same as
+    kinematic viscosity. Readers curious to know more should read a detailed
+    treatment, including a derivation of this approach, in Degond and
+    Mas-Gallic (1989).
 
 ## Advection
 
@@ -519,54 +520,54 @@ colliding them with rigid bodies, which the next article covers.
 # Parallelization
 
 Many of the routines in this simulation are embarrassingly parallel,
-    meaning that the operations and data of the calculations are
-    independent of each other. This begs for data parallelism. This
-    simulation code uses Intel’s Threading Building Blocks (TBB) to
-    parallelize certain routines. The TBB construct “parallel-for” is
-    well-suited for the kind of data parallelism that pervades this
-    simulation. TBB makes it easy to parallelize code without having to
-    make numerous sacrifices to the computing gods.
+meaning that the operations and data of the calculations are
+independent of each other. This begs for data parallelism. This
+simulation code uses Intel’s Threading Building Blocks (TBB) to
+parallelize certain routines. The TBB construct “parallel-for” is
+well-suited for the kind of data parallelism that pervades this
+simulation. TBB makes it easy to parallelize code without having to
+make numerous sacrifices to the computing gods.
 
-    The routines that have a good combination of independence and slow
-    run times include CreateVelocityGrid and FillVertexBuffer. Each of
-    these therefore uses TBB’s parallel\_for to run across multiple
-    threads. Each of those routines has an associated helper routine
-    that operates on a subset (which the code calls a *slice*) of the
-    total data, and then uses a function object, which is an object that
-    overrides operator(), to inform TBB how to execute the process.
+The routines that have a good combination of independence and slow
+run times include CreateVelocityGrid and FillVertexBuffer. Each of
+these therefore uses TBB’s parallel\_for to run across multiple
+threads. Each of those routines has an associated helper routine
+that operates on a subset (which the code calls a *slice*) of the
+total data, and then uses a function object, which is an object that
+overrides operator(), to inform TBB how to execute the process.
 
-    In the case of CreateVelocityGrid, each slice includes a subset of
-    the *Z* values in the volume of the velocity grid. Because assigning
-    each grid point of the velocity requires no information from any
-    other part of the velocity grid, no synchronization is required.
+In the case of CreateVelocityGrid, each slice includes a subset of
+the *Z* values in the volume of the velocity grid. Because assigning
+each grid point of the velocity requires no information from any
+other part of the velocity grid, no synchronization is required.
 
-    In the case of FillVertexBuffer, each slice includes a subset of the
-    particles. Because this simulation uses a large number of passive
-    tracer particles, this turns out to be a natural fit for data
-    parallelism.
+In the case of FillVertexBuffer, each slice includes a subset of the
+particles. Because this simulation uses a large number of passive
+tracer particles, this turns out to be a natural fit for data
+parallelism.
 
-    Ironically, the slowest portion of this simulation is rendering the
-    particles – which takes more than half the time. This could be sped
-    up by using programmable shaders or point sprites, but that lies
-    outside the scope of these articles. A future article will, however,
-    use VTune to profile the routine which fills the vertex buffer,
-    which leads to significant optimization.
+Ironically, the slowest portion of this simulation is rendering the
+particles – which takes more than half the time. This could be sped
+up by using programmable shaders or point sprites, but that lies
+outside the scope of these articles. A future article will, however,
+use VTune to profile the routine which fills the vertex buffer,
+which leads to significant optimization.
 
-    The total amount of code required to convert these serial routines
-    to a parallel version was around a dozen lines of code. Very little
-    of the original code changed at all, and those changes were trivial
-    in the sense that the algorithm remained the same. The original
-    code, which was a loop, simply changed so that the begin and end
-    points of the loop were driven by formal parameters (i.e. function
-    arguments) instead of being hard-coded. Then, for each of those
-    routines, a very simple class was written to wrap calling those
-    functions, in a manner consistent with the TBB specification.
-    Article 4 provides additional details, and the book *Intel Threading
-    Building Blocks: Outfitting C++ for Multi-core Processor
-    Parallelism* by James Reinders explains this simple process in ample
-    detail.
+The total amount of code required to convert these serial routines
+to a parallel version was around a dozen lines of code. Very little
+of the original code changed at all, and those changes were trivial
+in the sense that the algorithm remained the same. The original
+code, which was a loop, simply changed so that the begin and end
+points of the loop were driven by formal parameters (i.e. function
+arguments) instead of being hard-coded. Then, for each of those
+routines, a very simple class was written to wrap calling those
+functions, in a manner consistent with the TBB specification.
+Article 4 provides additional details, and the book *Intel Threading
+Building Blocks: Outfitting C++ for Multi-core Processor
+Parallelism* by James Reinders explains this simple process in ample
+detail.
 
-    # Results
+# Results
 
 It is customary to demonstrate the validity of a simulation algorithm by
 applying it to various well-known problems and comparing the results to
@@ -691,9 +692,7 @@ The next article explains how to satisfy boundary conditions and support
 two-way fluid-body interaction, and subsequent articles cover
 performance analysis, optimization and integration into a game engine.
 
-1.  \[BEGIN SIDEBAR\]
-
-Further Reading
+# Further Reading
 
 Novikov, E.A. 1983. Generalized dynamics of three-dimensional vortex
 singularities (vortons). *Zhurnal Eksperimental'noi i Teoreticheskoi
@@ -724,5 +723,3 @@ Mass.: A.K. Peters.
 
 Froemke, Q. 2009. Multi-threaded fluid simulation for games. Gamasutra,
 June 17.
-
-\[END SIDEBAR\]
