@@ -87,7 +87,7 @@ readily obtain the pre-collision fluid flow velocity from the
 velocity grid, as was done in the advection phase. From that,
 subtract the velocity due to the vorton (as provided by
 Vorton::AccumulateVelocity) about to be moved. Doing so gives an
-estimate for the velocity *u⃗* at the contact point to the ambient
+estimate for the velocity ***u*** at the contact point to the ambient
 flow field.
 
 Next, place the vorton. It might seem reasonable to place the vorton
@@ -97,18 +97,18 @@ around the vorton. If the vorton is directly above the contact
 point, then that vorton would only induce velocity tangential to the
 surface there. Then, the vorton could satisfy the no-slip condition
 but not the no-through condition. So, the vorton needs to be offset
-from the surface normal along some vector *b⃗* such that the
+from the surface normal along some vector ***b*** such that the
 direction tangent to the vorton exactly counters the ambient flow
-direction *û* at P. You also know that *ω̂* must be perpendicular to
+direction *û* at P. You also know that *ω̂ * must be perpendicular to
 both *û* and *n̂*, hence *ω̂* = *û* × *n̂*. This condition tells you
-that *b̂* = *ω̂* × *û*, which in turn tells you the direction of *b⃗*,
+that *b̂* = *ω̂* × *û*, which in turn tells you the direction of ***b***,
 so *b̂* = *û* × *n̂* × *û*. You have freedom to choose its length, so
-choose \|*b⃗*\| = *σ*, the radius of the vorton.
+choose \|***b***\| = *σ*, the radius of the vorton.
 
-Finally, assign vorticity *ω⃗* to the vorton such that the velocity
-it induces at *P* exactly opposes *u⃗*. Simply rewrite the formula
+Finally, assign vorticity ***ω*** to the vorton such that the velocity
+it induces at *P* exactly opposes ***u***. Simply rewrite the formula
 that gives velocity in terms of vorticity, so that it gives
-vorticity as a function of velocity: *ω*= 4*π**r*<sup>2</sup>*u*/*V*.
+vorticity as a function of velocity: *ω*= 4π* *r*<sup>2</sup>*u*/*V*.
 The Vorton::AssignByVelocity method implements this formula.
 
 Each collision leads to a change in vorticity. To conserve angular
