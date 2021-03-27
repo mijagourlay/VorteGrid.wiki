@@ -99,7 +99,7 @@ surface there. Then, the vorton could satisfy the no-slip condition
 but not the no-through condition. So, the vorton needs to be offset
 from the surface normal along some vector ***b*** such that the
 direction tangent to the vorton exactly counters the ambient flow
-direction *û* at P. You also know that *ω̂ * must be perpendicular to
+direction *û* at P. You also know that *ω̂* must be perpendicular to
 both *û* and *n̂*, hence *ω̂* = *û* × *n̂*. This condition tells you
 that *b̂* = *ω̂* × *û*, which in turn tells you the direction of ***b***,
 so *b̂* = *û* × *n̂* × *û*. You have freedom to choose its length, so
