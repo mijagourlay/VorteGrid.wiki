@@ -5,3 +5,5 @@ https://www.mijagourlay.com/fluid
 [02: Fluid Simulation Techniques](https://github.com/mijagourlay/VorteGrid/wiki/02:-Fluid-Simulation-Techniques)
 
 [03: Vortex Particle Fluid Simulation](https://github.com/mijagourlay/VorteGrid/wiki/03:-Vortex-Particle-Fluid-Simulation)
+
+[04: Fluid-Body Interaction](https://github.com/mijagourlay/VorteGrid/wiki/04:-Vortex-Particle-Fluid-Simulation)
