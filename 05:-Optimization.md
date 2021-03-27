@@ -1,7 +1,7 @@
 # Fluid Simulation for Video Games (part 5) <sub><sup>[PDF](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/FluidsForGames_Pt05-Optimization.pdf)</sup></sub>
 By Dr. Michael J. Gourlay
 
-# ![](media/image1.png)
+![VTune](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/Images/FluidsForGames05/fig00.png)
 
 # Profiling and Optimization
 
