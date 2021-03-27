@@ -108,7 +108,7 @@ choose \|***b***\| = *σ*, the radius of the vorton.
 Finally, assign vorticity ***ω*** to the vorton such that the velocity
 it induces at *P* exactly opposes ***u***. Simply rewrite the formula
 that gives velocity in terms of vorticity, so that it gives
-vorticity as a function of velocity: *ω*= 4π* *r*<sup>2</sup>*u*/*V*.
+vorticity as a function of velocity: *ω*= 4π *r*<sup>2</sup>*u*/*V*.
 The Vorton::AssignByVelocity method implements this formula.
 
 Each collision leads to a change in vorticity. To conserve angular
