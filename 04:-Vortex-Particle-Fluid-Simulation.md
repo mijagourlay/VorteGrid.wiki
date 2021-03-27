@@ -195,7 +195,7 @@ numTracers as the loop index’ begin and end values:
 
     void VortonSim::AdvectTracers( const float & timeStep , const unsigned & uFrame )
     {
-        const size\_t numTracers = mTracers.Size() ;
+        const size_t numTracers = mTracers.Size() ;
     #if USE_TBB // Parallel
         // Estimate grain size based on size of problem and number of processors.
 
@@ -219,7 +219,7 @@ VortonSim\_AdvectTracers\_TBB:
         const float & mTimeStep ; ///< Change in virtual time since last update
         const unsigned & mFrame ; ///< Number of update which have occurred
     public:
-        void operator() ( const tbb::blocked_range< size\_t > & r ) const
+        void operator() ( const tbb::blocked_range< size_t > & r ) const
         { // Advect subset of tracers.
             mVortonSim->AdvectTracersSlice( mTimeStep , mFrame , r.begin() , r.end() ) ;
         }
@@ -228,7 +228,7 @@ VortonSim\_AdvectTracers\_TBB:
             : mVortonSim( pVortonSim )
             , mTimeStep( timeStep )
             , mFrame( uFrame )
-        { \* Construct a function object */ }
+        { /* Construct a function object */ }
     } ;
 
 The VortonSim\_AdvectTracers\_TBB class simply wraps the call to
