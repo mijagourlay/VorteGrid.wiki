@@ -1,5 +1,7 @@
 https://www.mijagourlay.com/fluid
 
+***
+
 [Fluids 01: Introduction to Fluid Dynamics](https://github.com/mijagourlay/VorteGrid/wiki/01:-Introduction-to-Fluid-Dynamics)
 
 [Fluids 02: Fluid Simulation Techniques](https://github.com/mijagourlay/VorteGrid/wiki/02:-Fluid-Simulation-Techniques)
