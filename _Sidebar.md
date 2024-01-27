@@ -35,6 +35,10 @@ https://www.mijagourlay.com/fluid
 [Fluids 11: Combustion](https://github.com/mijagourlay/VorteGrid/wiki/Fluids-11:-Combustion)
 ([pdf](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/FluidsForGames_Pt10-Heat.pdf))
 
+[Fluids 12: Jerkstrophy](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/FluidsForGames_Pt12-Jerkstrophy.pdf)
+
+[Fluids 13: Convex Obstacles](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/FluidsForGames_Pt13-ConvexObstacles.pdf)
+
 [Fluids 19: Vector Potential in Interior](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/FluidsForGames_Pt19-VectorPotential.pdf)
 
 [Fluids 20: Vector Potential at Boundaries](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/FluidsForGames_Pt20-VecPotBoundaries.pdf)
