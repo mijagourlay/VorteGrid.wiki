@@ -6,9 +6,9 @@ https://www.mijagourlay.com/fluid
 
 [Fluids 03: Vortex Particle Fluid Simulation](https://github.com/mijagourlay/VorteGrid/wiki/03:-Vortex-Particle-Fluid-Simulation)
 
-[Fluids 04: Fluid-Body Interaction](https://github.com/mijagourlay/VorteGrid/wiki/04:-Vortex-Particle-Fluid-Simulation)
+[04: Fluid Body Interaction](https://github.com/mijagourlay/VorteGrid/wiki/04:-Fluid-Body-Interaction)
 
-[Fluids 05: Optimization](https://github.com/mijagourlay/VorteGrid/wiki/Fluids-05-Optimization)
+[Fluids 05: Optimization](https://github.com/mijagourlay/VorteGrid/wiki/Fluids-05:-Optimization)
 
 [Fluids 06: Poisson Equation](https://github.com/mijagourlay/VorteGrid/wiki/Fluids-06:-Poisson-Equation)
 
