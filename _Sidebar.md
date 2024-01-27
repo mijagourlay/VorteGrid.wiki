@@ -17,6 +17,10 @@ https://www.mijagourlay.com/fluid
 [Fluids 05: Optimization](https://github.com/mijagourlay/VorteGrid/wiki/Fluids-05:-Optimization)
 ([pdf](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/FluidsForGames_Pt05-Optimization.pdf))
 
+***
+
+Wiki articles 6-11 do not yet have images from the original papers. Prefer reading the "pdf" versions of each of these:
+
 [Fluids 06: Poisson Equation](https://github.com/mijagourlay/VorteGrid/wiki/Fluids-06:-Poisson-Equation)
 ([pdf](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/FluidsForGames_Pt06-Poisson.pdf))
 
@@ -34,6 +38,10 @@ https://www.mijagourlay.com/fluid
 
 [Fluids 11: Combustion](https://github.com/mijagourlay/VorteGrid/wiki/Fluids-11:-Combustion)
 ([pdf](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/FluidsForGames_Pt10-Heat.pdf))
+
+***
+
+Articles 12-21 have not been transferred from the source. Read the "pdf" versions of each of these:
 
 [Fluids 12: Jerkstrophy](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/FluidsForGames_Pt12-Jerkstrophy.pdf)
 
