@@ -50,3 +50,5 @@ Articles 12-21 have not been transferred from the source. Read the "pdf" version
 [Fluids 19: Vector Potential in Interior](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/FluidsForGames_Pt19-VectorPotential.pdf)
 
 [Fluids 20: Vector Potential at Boundaries](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/FluidsForGames_Pt20-VecPotBoundaries.pdf)
+
+[Fluids 21: Wrap-up](https://github.com/mijagourlay/VorteGrid/blob/master/Documents/FluidsForGames_Pt21-WrapUp.pdf)
